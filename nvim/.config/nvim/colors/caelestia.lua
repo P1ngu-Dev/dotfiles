@@ -1,0 +1,1 @@
+/home/pingu/.cache/caelestia/themes/nvim.lua

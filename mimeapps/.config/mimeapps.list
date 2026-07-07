@@ -8,7 +8,7 @@ image/png=io.github.woelper.Oculante.desktop
 image/jpeg=io.github.woelper.Oculante.desktop
 image/jpg=io.github.woelper.Oculante.desktop
 image/webp=io.github.woelper.Oculante.desktop
-application/pdf=sioyek.desktop
+application/pdf=firefox.desktop
 
 # --- 1. Navegador Web (Firefox) ---
 text/html=firefox.desktop
