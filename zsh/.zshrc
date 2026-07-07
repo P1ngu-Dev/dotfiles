@@ -98,7 +98,6 @@ export LC_ALL=C.UTF-8
 # Preferred editor for local and remote sessions
 export EDITOR="nvim"
 export VISUAL="nvim"
-
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
@@ -135,7 +134,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$PATH:/home/pingu/.lmstudio/bin"
 # End of LM Studio CLI section
 
-
+export Z_AI_API_KEY="c02d3a326d874448905483ca86844f8b.dNOTapzbmAAY24zP"
 
 # Added by Antigravity CLI installer
 export PATH="/home/pingu/.local/bin:$PATH"
@@ -153,3 +152,17 @@ esac
 # >>> Codex installer >>>
 export PATH="/home/pingu/.local/bin:$PATH"
 # <<< Codex installer <<<
+
+# Tmux + Kitty extended keys fix
+# Maps Shift+Enter to insert a newline without executing the command
+shift-enter-widget() {
+    LBUFFER+=$'\n'
+    zle reset-prompt
+}
+zle -N shift-enter-widget
+bindkey '^[[13;2u' shift-enter-widget
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
+# To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
+[[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh

@@ -1,12 +1,5 @@
 {
     "appearance": {
-        "font": {
-            "family": {
-                "material": "Material Symbols Rounded",
-                "mono": "Adwaita Sans",
-                "sans": "Adwaita Sans"
-            }
-        },
         "transparency": {
             "base": 0.8954976985040275,
             "enabled": true
@@ -24,13 +17,18 @@
     },
     "bar": {
         "activeWindow": {
-            "compact": false
+            "compact": true,
+            "inverted": false,
+            "showOnHover": true
         },
         "clock": {
             "background": true,
             "showDate": true
         },
         "persistent": true,
+        "popouts": {
+            "activeWindow": true
+        },
         "showOnHover": true,
         "status": {
             "showAudio": true,
@@ -50,7 +48,8 @@
         }
     },
     "dashboard": {
-        "showOnHover": false
+        "dragThreshold": 50,
+        "showOnHover": true
     },
     "general": {
         "apps": {
@@ -85,13 +84,15 @@
         ],
         "showOnHover": false,
         "useFuzzy": {
-            "apps": false
+            "apps": true
         }
     },
     "paths": {
         "wallpaperDir": "~/Pictures/Wallpapers"
     },
     "services": {
-        "gpuType": "amd"
+        "gpuType": "GENERIC",
+        "useFahrenheit": false,
+        "useTwelveHourClock": false
     }
 }

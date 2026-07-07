@@ -23,6 +23,7 @@ declare -A FILES=(
   ["qtengine/caelestia.colors"]="qtengine.colors"
   ["spicetify/Themes/caelestia/color.ini"]="spicetify.ini"
   ["zed/themes/caelestia.json"]="zed.json"
+  ["nvim/colors/caelestia.lua"]="nvim.lua"
 )
 
 for src_rel in "${!FILES[@]}"; do
