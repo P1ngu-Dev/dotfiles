@@ -139,10 +139,6 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-# >>> Codex installer >>>
-export PATH="/home/pingu/.local/bin:$PATH"
-# <<< Codex installer <<<
-
 # Tmux + Kitty extended keys fix
 # Maps Shift+Enter to insert a newline without executing the command
 shift-enter-widget() {

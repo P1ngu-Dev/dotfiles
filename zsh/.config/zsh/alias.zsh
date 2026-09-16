@@ -32,11 +32,12 @@ elif _has pacman; then
 fi
 
 # -----------------------------
-# cd -> zoxide
+# zoxide
 # -----------------------------
-# Reemplaza cd completamente. También habilita z, zi, etc. según zoxide.
+# Keep the shell builtin `cd`: some zoxide versions generate a recursive
+# wrapper when asked to replace it. Use `z` and `zi` for frecency navigation.
 if _has zoxide; then
-  eval "$(zoxide init zsh --cmd cd)"
+  eval "$(zoxide init zsh)"
   alias zox='zoxide query -i'
 fi
 
