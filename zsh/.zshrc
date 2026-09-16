@@ -148,7 +148,11 @@ shift-enter-widget() {
 zle -N shift-enter-widget
 bindkey '^[[13;2u' shift-enter-widget
 
-if command -v brew >/dev/null 2>&1; then
+if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+elif [[ -x "$HOME/.linuxbrew/bin/brew" ]]; then
+  eval "$("$HOME/.linuxbrew/bin/brew" shellenv zsh)"
+elif command -v brew >/dev/null 2>&1; then
   eval "$(brew shellenv zsh)"
 fi
 
