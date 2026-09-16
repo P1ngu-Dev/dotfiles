@@ -8,7 +8,6 @@ fi
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
-# Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 export MICRO_TRUECOLOR=1
 export PATH="$HOME/.local/bin:$PATH"
@@ -20,8 +19,8 @@ fpath=("$HOME/.local/share/zsh" $fpath)
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
-# ALIAS
-source ~/.config/zsh/alias.zsh
+# Aliases are kept separate so they can be shared across distributions.
+[[ -r "$HOME/.config/zsh/alias.zsh" ]] && source "$HOME/.config/zsh/alias.zsh"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -85,7 +84,7 @@ source ~/.config/zsh/alias.zsh
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-autocomplete docker kubectl aws sudo z)
 
-source $ZSH/oh-my-zsh.sh
+[[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -116,32 +115,24 @@ export VISUAL="nvim"
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# opencode
-export PATH=/home/pingu/.opencode/bin:$PATH
-export PATH="$HOME/.local/bin:$PATH"
+# User-installed CLIs
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
-# source /home/pingu/.config/broot/launcher/bash/br
 export LIBVIRT_DEFAULT_URI="qemu:///system"
 
 # bun completions
-[ -s "/home/pingu/.bun/_bun" ] && source "/home/pingu/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/pingu/.lmstudio/bin"
-# End of LM Studio CLI section
-
-
-# Added by Antigravity CLI installer
-export PATH="/home/pingu/.local/bin:$PATH"
-
-export PATH=$PATH:/home/pingu/.spicetify
+# Optional user-local CLIs
+[[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"
+[[ -d "$HOME/.spicetify" ]] && export PATH="$PATH:$HOME/.spicetify"
 
 # pnpm
-export PNPM_HOME="/home/pingu/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -161,7 +152,8 @@ shift-enter-widget() {
 zle -N shift-enter-widget
 bindkey '^[[13;2u' shift-enter-widget
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+if command -v brew >/dev/null 2>&1; then
+  eval "$(brew shellenv zsh)"
+fi
 
-# To customize prompt, run `p10k configure` or edit ~/.dotfiles/zsh/.p10k.zsh.
-[[ ! -f ~/.dotfiles/zsh/.p10k.zsh ]] || source ~/.dotfiles/zsh/.p10k.zsh
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.

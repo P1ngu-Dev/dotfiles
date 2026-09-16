@@ -20,11 +20,16 @@ _has() {
 
 # Alias
 alias ll='ls -la --color=auto'
-alias update='sudo dnf update -y'
 alias hypr-reload='hyprctl reload'
 alias vim='nvim'  
-alias sy='sudo yay -Sy'
-alias save='sudo snapper -c root create --description'
+
+if _has apt; then
+  alias update='sudo apt update && sudo apt upgrade'
+elif _has dnf; then
+  alias update='sudo dnf update -y'
+elif _has pacman; then
+  alias update='sudo pacman -Syu'
+fi
 
 # -----------------------------
 # cd -> zoxide

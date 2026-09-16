@@ -1,5 +1,4 @@
-[user]
-	name = P1ngu_Dev
-	email = jpinoh@ing.ucsc.cl
-[credential]
-	helper = store
+[core]
+	editor = nvim
+[init]
+	defaultBranch = main
