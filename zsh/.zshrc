@@ -86,6 +86,14 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting zsh-autocomplete docker
 
 [[ -r "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
+# Oh My Zsh runs compinit after loading plugins. Register autocomplete's
+# internal completion functions afterwards so they are available to its hooks.
+if [[ -d "$ZSH_CUSTOM/plugins/zsh-autocomplete/Completions" ]]; then
+  autoload -Uz _autocomplete__recent_paths _autocomplete__compadd_opts_len \
+    _autocomplete__should_insert_unambiguous _autocomplete__should_add_space \
+    _autocomplete__history_lines _autocomplete__unambiguous
+fi
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
