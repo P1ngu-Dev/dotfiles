@@ -1,5 +1,5 @@
 [Added Associations]
-text/plain=nvim.desktop;
+text/plain=micro.desktop;
 image/jpeg=pinta.desktop;
 
 [Default Applications]
@@ -20,14 +20,14 @@ x-scheme-handler/unknown=firefox.desktop
 # --- 2. Explorador de Archivos (Thunar) ---
 inode/directory=thunar.desktop
 
-# --- 3. Editor de Texto "para todo" (Neovim) ---
-text/plain=nvim.desktop
-text/markdown=nvim.desktop
-application/json=nvim.desktop
-text/x-python=nvim.desktop
-text/x-shellscript=nvim.desktop
-text/x-csrc=nvim.desktop
-text/x-chdr=nvim.desktop
+# --- 3. Editor de Texto "para todo" (Micro) ---
+text/plain=micro.desktop
+text/markdown=micro.desktop
+application/json=micro.desktop
+text/x-python=micro.desktop
+text/x-shellscript=micro.desktop
+text/x-csrc=micro.desktop
+text/x-chdr=micro.desktop
 
 # --- 4. Reproductor Multimedia (MPV) ---
 video/mp4=mpv.desktop

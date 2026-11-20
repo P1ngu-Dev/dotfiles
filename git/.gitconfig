@@ -1,4 +1,15 @@
 [core]
-	editor = nvim
+	editor = micro
 [init]
 	defaultBranch = main
+[credential "https://gitlab.cloudccu.cl"]
+	helper = !/home/linuxbrew/.linuxbrew/bin/glab auth git-credential
+[user]
+	email = mcglisherxD77@gmail.com
+	name = P1ngu-Dev
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

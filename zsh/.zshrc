@@ -103,8 +103,9 @@ export LANG=C.UTF-8
 export LC_ALL=C.UTF-8
 
 # Preferred editor for local and remote sessions
-export EDITOR="nvim"
-export VISUAL="nvim"
+export EDITOR="micro"
+export VISUAL="micro"
+export SUDO_EDITOR="micro"
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
@@ -142,8 +143,8 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
@@ -165,3 +166,7 @@ elif command -v brew >/dev/null 2>&1; then
 fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/ccucljpinoh/.local/bin:$PATH"

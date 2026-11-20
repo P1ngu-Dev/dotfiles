@@ -31,3 +31,11 @@ run = 'piper --format=url -- tar tf "$1"'
 # --------------------- OFFICE.YAZI PLUGIN-------------------------
 
 
+# --------------------- EDITOR / OPENERS -------------------------
+# nvim/LazyVim no arranca (Neovim 0.9.5 < 0.11.2), se usa micro.
+[opener]
+edit = [
+  { run = "micro %s", desc = "micro", block = true, for = "unix" },
+]
+
+
