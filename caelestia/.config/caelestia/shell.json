@@ -65,6 +65,9 @@
             "terminal": [
                 "kitty"
             ]
+        },
+        "idle": {
+            "timeouts": []
         }
     },
     "launcher": {

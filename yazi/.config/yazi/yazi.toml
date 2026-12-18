@@ -28,6 +28,56 @@ url = "*.tar*"
 run = 'piper --format=url -- tar tf "$1"'
 
 
+# --------------------- MARKDOWN -> GLOW -------------------------
+
+# Abrir *.md con glow. setsid: sin terminal de control glow no consulta
+# colores (que yazi se come -> pantalla vacía). Pipe a less/more para leer.
+[opener]
+glow = [
+  { run = 'CLICOLOR_FORCE=1 setsid glow -s=dark -w=$(tput cols 2>/dev/null || echo 100) "%s1" < /dev/null | { less -R || more; } 2>/dev/null', block = true, desc = "Glow" },
+]
+
+[open]
+prepend_rules = [
+  { url = "*.md",       use = ["glow", "edit"] },
+  { url = "*.markdown", use = ["glow", "edit"] },
+  { url = "*.mdown",    use = ["glow", "edit"] },
+  { url = "*.mkd",      use = ["glow", "edit"] },
+]
+
 # --------------------- OFFICE.YAZI PLUGIN-------------------------
+
+# Convert office docs to PDF/JPEG via libreoffice + pdftoppm
+[[plugin.prepend_preloaders]]
+mime = "application/openxmlformats-officedocument.*"
+run  = "office"
+
+[[plugin.prepend_preloaders]]
+mime = "application/oasis.opendocument.*"
+run  = "office"
+
+[[plugin.prepend_preloaders]]
+mime = "application/ms-*"
+run  = "office"
+
+[[plugin.prepend_preloaders]]
+mime = "application/msword"
+run  = "office"
+
+[[plugin.prepend_previewers]]
+mime = "application/openxmlformats-officedocument.*"
+run  = "office"
+
+[[plugin.prepend_previewers]]
+mime = "application/oasis.opendocument.*"
+run  = "office"
+
+[[plugin.prepend_previewers]]
+mime = "application/ms-*"
+run  = "office"
+
+[[plugin.prepend_previewers]]
+mime = "application/msword"
+run  = "office"
 
 

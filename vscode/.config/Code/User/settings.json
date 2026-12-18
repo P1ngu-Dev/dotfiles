@@ -46,5 +46,6 @@
     "editor.inlayHints.enabled": "off",
     "qt-qml.qmlls.customExePath": "/usr/bin/qmlls6",
     "qt-qml.doNotAskForQmllsDownload": true,
-    "workbench.colorTheme": "glass-ui-dark"
+    "workbench.colorTheme": "Catppuccin Frappé",
+    "editor.minimap.enabled": false
 }
